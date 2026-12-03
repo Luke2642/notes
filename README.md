@@ -96,7 +96,7 @@ git clone https://github.com/comfyanonymous/ComfyUI.git
 cd ComfyUI/
 uv venv --python 3.12
 source .venv/bin/activate
-uv pip install torch torchvision --index-url https://download.pytorch.org/whl/cu130
+uv pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu130
 uv pip install ninja packaging wheel setuptools
 uv pip install -r requirements.txt
 ```
@@ -111,11 +111,11 @@ grep -n "std=c++" setup.py
 export EXT_PARALLEL=4
 export NVCC_APPEND_FLAGS="--threads 8"
 export MAX_JOBS=8
-export TORCH_CUDA_ARCH_LIST="8.9"
+export TORCH_CUDA_ARCH_LIST="8.6"
 uv pip install -e . --no-build-isolation
 ```
 
-Flash attention is a similar process, with the .venv activated, which takes ~30 mins or so:
+Flash attention is a similar process, with the .venv activated, which takes ~30 mins or so from ComfyUI folder:
 
 ```
 git clone https://github.com/Dao-AILab/flash-attention.git
@@ -125,7 +125,7 @@ grep -n "c++2" setup.py
 export FLASH_ATTN_CUDA_ARCHS="80"
 export MAX_JOBS=8
 export NVCC_THREADS=4
-uv pip install flash-attn --no-build-isolation
+uv pip install . --no-build-isolation
 ```
 
 It's much easier to install xformers now:
