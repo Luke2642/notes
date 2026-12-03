@@ -135,10 +135,11 @@ uv pip install -U xformers --no-deps --index-url https://download.pytorch.org/wh
 python -m xformers.info
 ```
 
-And random packages to stop comfyui complaining:
+And random packages to stop comfyui and xformers complaining:
 
 ```
 uv pip install PyOpenGL-accelerate
+uv pip install -U mslk --index-url https://download.pytorch.org/whl/cu130
 ```
 
 
